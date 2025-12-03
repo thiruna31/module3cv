@@ -1,6 +1,6 @@
 Flask
 gunicorn
-opencv-python
+opencv-contrib-python
 numpy
 Pillow
 scikit-image
