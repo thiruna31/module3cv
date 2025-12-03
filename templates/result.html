@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Results for {{ output_name }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root{--card:#fff;--accent:#2563eb;--shadow:0 18px 44px #dbeafe;}
+    body.dark{--card:#202138;--accent:#93c5fd;--shadow:0 20px 62px #2563eb33;}
+    body{background:#f4f7fc;color:#222;font-family:Inter,Arial,sans-serif;transition:background .23s;}
+    body.dark{background:#141620;color:#c7d7ef;}
+    .container{max-width:1260px;margin:58px auto;background:var(--card);border-radius:32px;padding:56px 24px;box-shadow:var(--shadow);}
+    .back{color:var(--accent);text-decoration:none;font-weight:500;margin-bottom:22px;display:inline-block;font-size:1.18rem;}
+    h2{font-size:2.18rem;color:var(--accent);font-weight:700;}
+    .output-row{display:flex;flex-wrap:wrap;gap:42px;margin-top:44px;}
+    .output-card{
+      background:rgba(240,244,255,0.95);box-shadow:0 3px 32px #bae6fd;border-radius:21px;flex:1 1 390px;max-width:500px;min-width:280px;margin-bottom:22px;
+      display:flex;flex-direction:column;align-items:center;transition:box-shadow .14s,transform .15s;}
+    body.dark .output-card{background:#222C38;}
+    .output-card:hover{box-shadow:0 24px 72px #2563eb29;transform:scale(1.032);}
+    .output-img{width:340px;max-width:99vw;height:220px;object-fit:cover;border-radius:17px;margin-bottom:18px;}
+    .output-title{font-size:1.16rem;font-weight:600;color:var(--accent);}
+    .output-desc{font-size:.99rem;margin-bottom:6px;}
+    @media(max-width:870px){.output-img{width:99vw;height:196px;}.output-row{gap:13px;}}
+  </style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="{{ url_for('index') }}">&larr; Back to Dashboard</a>
+  <h2>Results for {{ output_name }}</h2>
+  <div class="output-row">
+    <div class="output-card"><img class="output-img" src="{{ url_for('static', filename='output/' + output_name + '_original.jpg') }}"><div class="output-title">Original</div><div class="output-desc">Preprocessed input image</div></div>
+    <div class="output-card"><img class="output-img" src="{{ url_for('static', filename='output/' + output_name + '_magnitude.jpg') }}"><div class="output-title">Gradient Magnitude</div><div class="output-desc">Pixel-wise strength map</div></div>
+    <div class="output-card"><img class="output-img" src="{{ url_for('static', filename='output/' + output_name + '_angle.jpg') }}"><div class="output-title">Gradient Angle</div><div class="output-desc">Edge direction map</div></div>
+    <div class="output-card"><img class="output-img" src="{{ url_for('static', filename='output/' + output_name + '_log.jpg') }}"><div class="output-title">LoG</div><div class="output-desc">Laplacian of Gaussian filter output</div></div>
+    <div class="output-card"><img class="output-img" src="{{ url_for('static', filename='output/' + output_name + '_edges.jpg') }}"><div class="output-title">Canny Edges</div><div class="output-desc">Edge detection results</div></div>
+    <div class="output-card"><img class="output-img" src="{{ url_for('static', filename='output/' + output_name + '_corners.jpg') }}"><div class="output-title">Harris Corners</div><div class="output-desc">Corner response</div></div>
+    <div class="output-card"><img class="output-img" src="{{ url_for('static', filename='output/' + output_name + '_boundary.jpg') }}"><div class="output-title">Contour</div><div class="output-desc">Largest boundary</div></div>
+  </div>
+</div>
+<script>
+window.onload=function(){if(localStorage.getItem('theme')==='dark'){document.body.classList.add('dark');}}
+</script>
+</body>
+</html>

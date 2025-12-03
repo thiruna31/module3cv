@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ArUco Result: {{ output_name }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root{
+      --card:#f7fafd;
+      --accent1:#1d4ed8;
+      --accent2:#e11d48;
+      --bg:#e0e7ff;
+      --txt1:#1e293b;
+      --txt2:#3b4252;
+      --shadow:0 4.5px 26px #bae6fd77, 0 3px 36px #c084fc25;
+    }
+    body.dark{
+      --card:#1e2130;
+      --accent1:#818cf8;
+      --accent2:#fb7185;
+      --bg:#181930;
+      --txt1:#f1fafc;
+      --txt2:#94a3b8;
+    }
+    body{
+      margin:0;
+      font-family:'Inter',sans-serif;
+      background:var(--bg);
+      color:var(--txt2);
+      transition:background .18s,color .18s;
+    }
+    .container{
+      max-width:1200px;
+      margin:54px auto;
+      padding:54px 18px 50px;
+      background:var(--card);
+      border-radius:0;
+      box-shadow:var(--shadow);
+    }
+    h2{
+      font-size:2.1rem;
+      font-weight:700;
+      color:var(--accent1);
+      text-align:center;
+      margin-bottom:36px;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      border-bottom:2.5px solid var(--accent1);
+      padding-bottom:14px;
+    }
+    .card-row{
+      display:flex;
+      gap:50px;
+      justify-content:center;
+      align-items:flex-start;
+      margin-top:30px;
+    }
+    .output-card{
+      background:#fff;
+      border-radius:0;
+      box-shadow:0 4px 24px #0ea5e966;
+      flex:1 1 420px;
+      max-width:530px; min-width:340px;
+      padding:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      transition:box-shadow .2s,transform .14s,background .16s;
+      border: 2.8px solid var(--accent1);
+      margin-bottom:0;
+      position:relative;
+    }
+    .output-card:hover{
+      box-shadow:0 8px 54px #181a24aa;
+      background:#dbeafe;
+      border-color:var(--accent2);
+      transform:translateY(-4px) scale(1.011);
+    }
+    @media(max-width:900px){
+      .card-row{flex-direction:column;gap:34px;}
+      .output-card{max-width:99vw;min-width:0;}
+    }
+    .output-img{
+      width:100%;max-width:520px;height:329px;
+      object-fit:cover;
+      border-radius:0; /* rectangle shape */
+      margin-bottom:0;
+      margin-top:0;
+      border-bottom:2.1px solid var(--accent1);
+      background:#e0e7ff;
+      box-shadow:0 2px 19px #1e293b11;
+      transition: border .16s;
+    }
+    .output-card:hover .output-img{
+      border-color:var(--accent2);
+    }
+    .output-title{
+      font-size:1.2rem;
+      font-weight:700;
+      color:var(--accent1);
+      background:#e0e7ff;
+      padding:19px 0 5px 0;
+      margin:0;width:100%;
+      border-bottom:1.5px solid #94a3b8;
+      text-align:center;
+      letter-spacing:.04em;
+    }
+    .output-card:last-child .output-title{
+      color:var(--accent2);
+      border-color:var(--accent2);
+      background: #fff0f7;
+    }
+    .output-desc{
+      font-size:1.05rem;
+      color:var(--txt2);
+      margin:18px 0 1px 0;
+      text-align:center;
+      padding: 0 12px;
+      font-weight:500;
+      letter-spacing:.01em;
+    }
+    .badge{
+      display:inline-block;
+      font-size:.97rem;
+      background:var(--accent2);
+      color:#fff;
+      font-weight:600;
+      padding:7px 25px;
+      border-radius:0 0 16px 16px;
+      margin-top:-6px;
+      letter-spacing:.08em;
+      box-shadow:0 1.5px 9px var(--accent2)22;
+      border-bottom:2px solid #fff;
+      position:relative; top:-20px; left:0;
+    }
+    .output-card:last-child .badge{
+      background:var(--accent1);
+      box-shadow:0 1.5px 9px var(--accent1)22;
+      border-bottom:2px solid #fff;
+    }
+    body.dark .output-card{
+      background:#232c47;
+      box-shadow:0 6px 34px #3b82f666;
+      border-color:var(--accent1);
+    }
+    body.dark .output-title{color:var(--accent1);background:#1e2130;border-color:#475569;}
+    body.dark .output-card:last-child .output-title{color:var(--accent2);border-color:var(--accent2);background:#23172c;}
+    body.dark .output-card:hover{background:#131625;border-color:var(--accent2);}
+    body.dark .badge{background:var(--accent2);}
+    body.dark .output-card:last-child .badge{background:var(--accent1);}
+    .back{
+      color:var(--accent2);
+      text-decoration:none;
+      font-weight:700;
+      margin-bottom:15px;
+      display:inline-block;
+      font-size:1.12rem;
+      padding:7px 0 10px 0;
+      text-transform:uppercase;
+      transition:color .13s;font-family:'Inter',sans-serif;
+      letter-spacing:.075em;
+    }
+    .back:hover{color:var(--accent1);}
+    .theme-toggle {
+      position:absolute;top:22px;right:37px;z-index:1;
+      background:var(--accent1);
+      color:#fff;
+      border:none;border-radius:0;padding:10px 16px 10px 16px;font-size:1.09rem;cursor:pointer;box-shadow:0 3px 12px #3b82f633;transition:background .13s;
+      font-weight:bold;letter-spacing:.11em;
+      border-bottom:2.2px solid var(--accent2);
+    }
+    body.dark .theme-toggle{background:var(--accent2);color:#f1fafc;border-bottom:2.2px solid var(--accent1);}
+  </style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="{{ url_for('index_aruco') }}">&larr; Back to ArUco Gallery</a>
+  <button class="theme-toggle" onclick="toggleTheme();" title="Toggle theme">🞓 THEME</button>
+  <h2>Detection & Segmentation Results – {{ output_name }}</h2>
+  <div class="card-row">
+    <div class="output-card">
+      <span class="badge">ORIGINAL</span>
+      <img class="output-img" src="{{ url_for('static', filename='output/' + output_name + '_original.jpg') }}">
+      <div class="output-title">INPUT IMAGE</div>
+      <div class="output-desc">Captured view for ArUco marker detection.<br>Ensure good lighting, focus, and marker clarity for best results.</div>
+    </div>
+    <div class="output-card">
+      <span class="badge">SEGMENTED</span>
+      <img class="output-img" src="{{ url_for('static', filename='output/' + output_name + '_segmented.jpg') }}">
+      <div class="output-title">DETECTION & CONVEX HULL</div>
+      <div class="output-desc">Markers found and hull overlaid for segmentation validation.<br>Hull outlines the region grouping all detected ArUcos.</div>
+    </div>
+  </div>
+</div>
+<script>
+window.onload=function(){if(localStorage.getItem('theme')==='dark'){document.body.classList.add('dark');}}
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+  localStorage.setItem('theme',document.body.classList.contains('dark')?'dark':'light');
+}
+</script>
+</body>
+</html>
